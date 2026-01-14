@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Ups, algo salió mal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light d-flex align-items-center justify-content-center vh-100">
+
+    <div class="text-center">
+        <h1 class="display-1 fw-bold text-primary">Ups!</h1>
+        <p class="fs-3"> <span class="text-danger">Oppps!</span> Ocurrió un error inesperado.</p>
+        <p class="lead">
+            La página que buscas no existe o no tienes permiso para verla.
+        </p>
+
+        <div class="alert alert-warning d-inline-block" th:if="${status}">
+            Error Code: <span th:text="${status}">404</span>
+        </div>
+
+        <div class="mt-4">
+            <a th:href="@{/dashboard}" class="btn btn-primary">Volver al Dashboard</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

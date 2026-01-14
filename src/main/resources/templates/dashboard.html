@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark bg-dark px-4">
+        <span class="navbar-brand mb-0 h1">Project Manager</span>
+
+        <div class="d-flex align-items-center gap-3">
+
+            <img th:if="${usuario.fotoPerfil != null}" th:src="@{'/uploads/' + ${usuario.fotoPerfil}}"
+                class="rounded-circle" width="40" height="40" style="object-fit: cover;">
+
+            <span class="text-white" th:text="${usuario.nombre}">Usuario</span>
+
+            <!-- BOTÓN PERFIL -->
+            <a th:href="@{/perfil}" class="btn btn-outline-light btn-sm">
+                <i class="bi bi-person-circle"></i> Perfil
+            </a>
+
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-outline-danger btn-sm">Salir</button>
+            </form>
+
+        </div>
+    </nav>
+
+
+    <div class="container mt-4">
+        <div class="row mb-4 align-items-center">
+            <div class="col-md-6">
+                <h2>Mis Proyectos</h2>
+            </div>
+
+            <div class="col-md-6">
+                <form th:action="@{/dashboard}" method="get" class="d-flex gap-2">
+                    <input type="text" name="keyword" class="form-control" placeholder="Buscar por nombre..."
+                        th:value="${keyword}"> <button type="submit" class="btn btn-outline-primary">
+                        <i class="bi bi-search"></i>
+                    </button>
+
+                    <a th:if="${keyword != null && keyword != ''}" th:href="@{/dashboard}"
+                        class="btn btn-outline-secondary">
+                        <i class="bi bi-x-lg"></i>
+                    </a>
+
+                    <a th:href="@{/proyectos/nuevo}" class="btn btn-primary text-nowrap">
+                        <i class="bi bi-plus-lg"></i> Nuevo
+                    </a>
+                </form>
+            </div>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+
+            <div class="col" th:each="p : ${proyectos}">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span class="badge bg-secondary" th:text="${p.estado}">ESTADO</span>
+                        <div>
+                            <a th:href="@{/proyectos/editar/{id}(id=${p.id})}" class="text-primary me-2">
+                                <i class="bi bi-pencil-fill"></i>
+                            </a>
+                            <a th:href="@{/proyectos/eliminar/{id}(id=${p.id})}" class="text-danger"
+                                onclick="return confirm('¿Estás seguro de eliminar este proyecto?')">
+                                <i class="bi bi-trash-fill"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${p.nombre}">Nombre</h5>
+                        <p class="card-text text-muted" th:text="${p.descripcion}">Descripción...</p>
+                    </div>
+
+                    <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+
+                        <small class="text-muted">
+                            <i class="bi bi-calendar"></i> <span th:text="${p.fechaInicio}">Fecha</span>
+                        </small>
+
+                        <div class="d-flex align-items-center">
+
+                            <img th:if="${p.creador.fotoPerfil != null}"
+                                th:src="@{'/uploads/' + ${p.creador.fotoPerfil}}"
+                                class="rounded-circle border border-2 border-warning" width="30" height="30"
+                                style="object-fit: cover;" th:title="'Creador: ' + ${p.creador.nombre}"
+                                data-bs-toggle="tooltip">
+
+                            <img th:if="${p.creador.fotoPerfil == null}"
+                                th:src="@{'https://ui-avatars.com/api/?name=' + ${p.creador.nombre} + '&background=ffc107&color=fff'}"
+                                class="rounded-circle border border-2 border-warning" width="30" height="30"
+                                th:title="'Creador: ' + ${p.creador.nombre}">
+
+                            <div th:each="colab : ${p.colaboradores}" class="ms-n2" style="margin-left: -10px;">
+
+                                <img th:if="${colab.fotoPerfil != null}" th:src="@{'/uploads/' + ${colab.fotoPerfil}}"
+                                    class="rounded-circle border border-2 border-white" width="30" height="30"
+                                    style="object-fit: cover;" th:title="${colab.nombre}">
+
+                                <img th:if="${colab.fotoPerfil == null}"
+                                    th:src="@{'https://ui-avatars.com/api/?name=' + ${colab.nombre} + '&background=random'}"
+                                    class="rounded-circle border border-2 border-white" width="30" height="30"
+                                    th:title="${colab.nombre}">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 text-center mt-5" th:if="${proyectos.empty}">
+                <p class="text-muted">No tienes proyectos creados aún.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
